@@ -16,6 +16,7 @@ public class TaskManagerDialog extends JDialog {
     private JButton toggleTaskButton;
     private JButton closeButton;
     private JButton showTaskStatsButton;
+    private JButton showIfOverworkedButton;
 
     private Employee employee;
     private TasksManagement tasksManagement;
@@ -41,16 +42,19 @@ public class TaskManagerDialog extends JDialog {
         toggleTaskButton = new JButton("Toggle Task");
         closeButton = new JButton("Close");
         showTaskStatsButton = new JButton("Show Task Stats");
+        showIfOverworkedButton=new JButton("Show if overworked");
 
         buttonPanel.add(toggleTaskButton);
         buttonPanel.add(showTaskStatsButton);
         buttonPanel.add(closeButton);
+        buttonPanel.add(showIfOverworkedButton);
 
         add(buttonPanel, BorderLayout.SOUTH);
 
         toggleTaskButton.addActionListener(e -> toggleTaskStatus());
         closeButton.addActionListener(e -> dispose());
         showTaskStatsButton.addActionListener(e -> showTaskStatistics());
+        showIfOverworkedButton.addActionListener(e -> showIfOverworked());
     }
 
     private void loadTask() {
@@ -97,4 +101,14 @@ public class TaskManagerDialog extends JDialog {
         String message = String.format("Completed tasks: %d\nPending tasks: %d", completed, pending);
         JOptionPane.showMessageDialog(this, message, "Task Statistics", JOptionPane.INFORMATION_MESSAGE);
     }
+
+    private void showIfOverworked() {
+        int totalDuration = tasksManagement.calculateEmployeeWork(employee);
+        if (totalDuration > 40) {
+            JOptionPane.showMessageDialog(this, "Employee is overworked", "Overworked", JOptionPane.WARNING_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(this, "Employee is not overworked", "Not Overworked", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+
 }

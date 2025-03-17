@@ -1,11 +1,11 @@
 package presentation.view;
+
 import business.SimpleTask;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class SubTaskManagerDialog extends JDialog {
 
@@ -18,10 +18,11 @@ public class SubTaskManagerDialog extends JDialog {
 
     public SubTaskManagerDialog(JFrame parent) {
         super(parent, "Add Subtasks", true);
-        setSize(400, 300);
-        setLocationRelativeTo(parent);
 
         initComponents();
+
+        pack();
+        setLocationRelativeTo(parent);
     }
 
     private void initComponents() {
@@ -41,7 +42,7 @@ public class SubTaskManagerDialog extends JDialog {
                 int start = Integer.parseInt(startField.getText());
                 int end = Integer.parseInt(endField.getText());
 
-                SimpleTask subtask = new SimpleTask(name, start, end); // Presupun că ai această clasă
+                SimpleTask subtask = new SimpleTask(name, start, end);
                 subtasks.add(subtask);
 
                 listModel.addElement(name + " (" + start + "-" + end + ")");
@@ -55,14 +56,43 @@ public class SubTaskManagerDialog extends JDialog {
 
         setLayout(new BorderLayout());
 
-        JPanel inputPanel = new JPanel();
-        inputPanel.add(new JLabel("Name:"));
-        inputPanel.add(nameField);
-        inputPanel.add(new JLabel("Start:"));
-        inputPanel.add(startField);
-        inputPanel.add(new JLabel("End:"));
-        inputPanel.add(endField);
-        inputPanel.add(addButton);
+
+        JPanel inputPanel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.anchor = GridBagConstraints.WEST;
+
+
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        inputPanel.add(new JLabel("Name:"), gbc);
+
+        gbc.gridx = 1;
+        inputPanel.add(nameField, gbc);
+
+
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        inputPanel.add(new JLabel("Start:"), gbc);
+
+        gbc.gridx = 1;
+        inputPanel.add(startField, gbc);
+
+
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        inputPanel.add(new JLabel("End:"), gbc);
+
+        gbc.gridx = 1;
+        inputPanel.add(endField, gbc);
+
+
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        gbc.gridwidth = 2;
+        gbc.anchor = GridBagConstraints.CENTER;
+        inputPanel.add(addButton, gbc);
+
 
         add(inputPanel, BorderLayout.NORTH);
         add(new JScrollPane(subtaskList), BorderLayout.CENTER);

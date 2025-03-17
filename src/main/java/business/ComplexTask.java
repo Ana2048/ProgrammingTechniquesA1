@@ -6,14 +6,14 @@ import java.util.List;
 public final class ComplexTask extends Task {
     private static final long serialVersionUID = 1L;
 
-    private List<Task> subTasks;
+    private List<SimpleTask> subTasks;
 
     public ComplexTask(String description) {
         super(description);
         this.subTasks = new ArrayList<>();
     }
 
-    public void addSubTask(Task task){
+    public void addSubTask(SimpleTask task){
         subTasks.add(task);
     }
 
@@ -21,7 +21,7 @@ public final class ComplexTask extends Task {
         subTasks.remove(task);
     }
 
-    public List<Task> getSubTasks() {
+    public List<SimpleTask> getSubTasks() {
         return subTasks;
     }
 

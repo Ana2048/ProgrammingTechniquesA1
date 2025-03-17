@@ -145,18 +145,17 @@ public class MainController {
         panel.getAddComplexTaskButton().addActionListener(e -> {
             try {
                 String name = panel.getNameField().getText();
-                int start = Integer.parseInt(panel.getStartHourField().getText());
-                int end = Integer.parseInt(panel.getEndHourField().getText());
 
-                ComplexTask complexTask = new ComplexTask(name); // Sau cum îl ai tu
 
-                // ➡️ Deschide dialogul pentru adăugat Subtask-uri
-                SubTaskManagerDialog dialog = new SubTaskManagerDialog(mainFrame); // Sau orice JFrame ai
-                dialog.setVisible(true); // Blochează până închizi dialogul
+                ComplexTask complexTask = new ComplexTask(name);
+
+
+                SubTaskManagerDialog dialog = new SubTaskManagerDialog(mainFrame);
+                dialog.setVisible(true);
 
                 List<SimpleTask> subtasks = dialog.getSubtasks();
                 for (SimpleTask st : subtasks) {
-                    complexTask.addSubTask(st); // Metoda ta din ComplexTask
+                    complexTask.addSubTask(st);
                 }
 
                 tasks.add(complexTask);
