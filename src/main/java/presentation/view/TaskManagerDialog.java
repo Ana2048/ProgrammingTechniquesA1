@@ -8,15 +8,17 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
+
 public class TaskManagerDialog extends JDialog {
 
     private JTable taskTable;
     private DefaultTableModel tableModel;
     private JButton toggleTaskButton;
     private JButton closeButton;
+    private JButton showTaskStatsButton;
 
     private Employee employee;
-    private TasksManagement tasksManagement;;
+    private TasksManagement tasksManagement;
 
     public TaskManagerDialog(JFrame parent, Employee employee) {
         super(parent, "Task Manager", true);
@@ -38,17 +40,20 @@ public class TaskManagerDialog extends JDialog {
 
         toggleTaskButton = new JButton("Toggle Task");
         closeButton = new JButton("Close");
+        showTaskStatsButton = new JButton("Show Task Stats");
 
         buttonPanel.add(toggleTaskButton);
+        buttonPanel.add(showTaskStatsButton);
         buttonPanel.add(closeButton);
 
         add(buttonPanel, BorderLayout.SOUTH);
 
-        toggleTaskButton.addActionListener(e->toggleTaskStatus());
-        closeButton.addActionListener(e->dispose());
+        toggleTaskButton.addActionListener(e -> toggleTaskStatus());
+        closeButton.addActionListener(e -> dispose());
+        showTaskStatsButton.addActionListener(e -> showTaskStatistics());
     }
 
-    private void loadTask(){
+    private void loadTask() {
         tableModel.setRowCount(0);
         List<Task> tasks = employee.getTasks();
 
@@ -57,19 +62,39 @@ public class TaskManagerDialog extends JDialog {
         }
     }
 
-    private void toggleTaskStatus(){
+    private void toggleTaskStatus() {
         int selectedRow = taskTable.getSelectedRow();
-        if(selectedRow == -1){
+        if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this, "Please select a task to toggle status");
             return;
         }
+
         Task task = employee.getTasks().get(selectedRow);
-        tasksManagement.modifyTaskStatus(task, task.getStatus().equals("Completed") ? "Pending" : "Completed");
+        tasksManagement.modifyTaskStatus(task,
+                task.getStatus().equalsIgnoreCase("Completed") ? "Pending" : "Completed");
 
         tableModel.setValueAt(task.getStatus(), selectedRow, 1);
 
         JOptionPane.showMessageDialog(this, "Task status toggled successfully");
+
         loadTask();
     }
 
+
+    private void showTaskStatistics() {
+        int completed = 0;
+        int pending = 0;
+
+        List<Task> tasks = employee.getTasks();
+        for (Task task : tasks) {
+            if (task.getStatus().equalsIgnoreCase("Completed")) {
+                completed++;
+            } else {
+                pending++;
+            }
+        }
+
+        String message = String.format("Completed tasks: %d\nPending tasks: %d", completed, pending);
+        JOptionPane.showMessageDialog(this, message, "Task Statistics", JOptionPane.INFORMATION_MESSAGE);
+    }
 }
